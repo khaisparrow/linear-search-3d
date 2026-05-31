@@ -3,23 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Linear Search 3D Ultimate | ASK Tingkatan 3</title>
+    <title>Linear Search 3D | ASK Tingkatan 3 (Edisi Buku Teks)</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         body { background-color: #030712; color: #f8fafc; overflow-x: hidden; font-family: system-ui, sans-serif; }
-        #canvas-3d { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; opacity: 0.4; }
+        #canvas-3d { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; opacity: 0.35; }
         .bg-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at center, transparent 30%, #030712 90%); pointer-events: none; }
         
-        /* Animasi nadi untuk aliran carta alir */
-        @keyframes flow {
-            to { stroke-dashoffset: -20; }
-        }
+        @keyframes flow { to { stroke-dashoffset: -20; } }
         .flow-line { stroke-dasharray: 6, 4; animation: flow 1s linear infinite; }
-        .code-line { transition: all 0.3s ease; }
-        .code-active { background-color: rgba(245, 158, 11, 0.15); border-left-color: #f59e0b; color: #fbbf24; padding-left: 0.75rem; }
+        .code-line { transition: all 0.2s ease; border-left-width: 3px; border-left-color: transparent; }
+        .code-active { background-color: rgba(234, 179, 8, 0.15); border-left-color: #eab308; color: #fde047; padding-left: 0.75rem; }
     </style>
 </head>
 <body>
@@ -27,153 +24,145 @@
     <canvas id="canvas-3d"></canvas>
     <div class="bg-overlay"></div>
 
-    <section class="min-h-screen flex flex-col justify-center items-center text-center p-6 relative">
+    <section class="min-h-screen flex flex-col justify-center items-center text-center p-6">
         <div class="hero-text max-w-3xl space-y-4 bg-slate-950/80 p-8 rounded-2xl border border-slate-800/50 backdrop-blur-md shadow-2xl">
-            <span class="text-cyan-400 font-mono tracking-widest text-sm uppercase font-bold">Bab 3: Pembangunan Algoritma</span>
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-blue-500 to-amber-500 bg-clip-text text-transparent">
-                Linear Search Experience
+            <span class="text-cyan-400 font-mono tracking-widest text-sm uppercase font-bold">Langkah 2: Menulis Pseudokod & Melukis Carta Alir</span>
+            <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-blue-500 to-yellow-500 bg-clip-text text-transparent">
+                Linear Search ASK T3
             </h1>
-            <p class="text-slate-300 text-lg md:text-xl font-medium">
-                Visualisasi interaktif Pseudokod, Carta Alir, dan Simulasi Memori komputer.
+            <p class="text-slate-300 text-lg font-medium">
+                Sama tepat seperti Rajah 3.3 & 3.4 Buku Teks Semakan KPM.
             </p>
-            <div class="pt-6 animate-bounce">
-                <span class="text-xs text-amber-400 font-mono bg-amber-950/50 px-3 py-1.5 rounded-full border border-amber-800/40">↓ SKROL UNTUK MOD INTERAKTIF</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="min-h-screen flex items-center justify-center p-6 relative">
-        <div class="max-w-4xl grid md:grid-cols-2 gap-8 items-center bg-slate-950/85 p-8 md:p-12 rounded-2xl border border-slate-800/60 backdrop-blur-md shadow-2xl">
-            <div class="space-y-4">
-                <h2 class="text-3xl font-bold text-cyan-400">Pencarian Selari (Linear Search)</h2>
-                <p class="text-slate-200 leading-relaxed text-base font-medium">
-                    Algoritma ini menyemak setiap elemen data di dalam senarai bermula dari indeks awal sehinggalah kunci carian (<span class="font-mono text-amber-400">T</span>) ditemui.
-                </p>
-                <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-800 text-sm space-y-1 font-mono text-slate-300">
-                    <p><span class="text-cyan-400">Senarai L</span> = [10, 82, 5, 18, 27]</p>
-                    <p><span class="text-purple-400">Sasaran T</span> = 18</p>
-                    <p><span class="text-emerald-400">Bilangan n</span> = 5</p>
-                </div>
-            </div>
-            
-            <div class="flex flex-wrap gap-3 justify-center array-container bg-slate-900/40 p-6 rounded-xl border border-slate-800">
-                <div class="box-item w-14 h-14 bg-slate-950 border border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg"><span class="text-[10px] text-slate-500">i=0</span><span class="font-bold text-slate-200">10</span></div>
-                <div class="box-item w-14 h-14 bg-slate-950 border border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg"><span class="text-[10px] text-slate-500">i=1</span><span class="font-bold text-slate-200">82</span></div>
-                <div class="box-item w-14 h-14 bg-slate-950 border border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg"><span class="text-[10px] text-slate-500">i=2</span><span class="font-bold text-slate-200">5</span></div>
-                <div class="box-item w-14 h-14 bg-slate-950 border border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg"><span class="text-[10px] text-slate-500">i=3</span><span class="font-bold text-slate-200">18</span></div>
-                <div class="box-item w-14 h-14 bg-slate-950 border border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg"><span class="text-[10px] text-slate-500">i=4</span><span class="font-bold text-slate-200">27</span></div>
+            <div class="pt-4 animate-bounce">
+                <span class="text-xs text-yellow-400 font-mono bg-yellow-950/50 px-3 py-1.5 rounded-full border border-yellow-800/40">↓ SKROL UNTUK SIMULASI BUKU TEKS</span>
             </div>
         </div>
     </section>
 
     <section id="simulation-section" class="min-h-screen flex items-center justify-center p-4 md:p-6 relative">
-        <div class="w-full max-w-7xl bg-slate-950/90 p-4 md:p-8 rounded-2xl border border-slate-800 backdrop-blur-md shadow-2xl flex flex-col gap-6">
+        <div class="w-full max-w-7xl bg-slate-950/95 p-4 md:p-8 rounded-2xl border border-slate-800 backdrop-blur-md shadow-2xl flex flex-col gap-6">
             
             <div class="grid md:grid-cols-3 gap-4 items-center border-b border-slate-800 pb-6">
                 <div class="md:col-span-2 space-y-4">
-                    <h2 class="text-2xl font-bold text-amber-400 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span> 
-                        Papan Pemuka Algoritma ASK
-                    </h2>
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-xl font-bold text-yellow-400 font-mono">Carian Nilai Sasaran: T = 18</h2>
+                        <span class="text-xs font-mono text-slate-500 bg-slate-900 px-2 py-1 rounded">n = 5</span>
+                    </div>
                     
-                    <div class="relative flex gap-3 p-4 bg-slate-900/60 rounded-xl border border-slate-800 overflow-x-auto">
-                        <div id="search-pointer" class="absolute top-1 w-12 h-1 bg-amber-400 rounded shadow-[0_0_8px_#f59e0b]"></div>
+                    <div class="relative flex gap-3 p-4 bg-slate-900/60 rounded-xl border border-slate-800">
+                        <div id="search-pointer" class="absolute top-1 w-12 h-1 bg-yellow-400 rounded shadow-[0_0_8px_#eab308]"></div>
                         
                         <div class="sim-box w-14 h-16 bg-slate-950 border border-slate-800 rounded flex flex-col justify-between items-center p-1.5 font-mono" data-index="0">
-                            <span class="text-[10px] text-slate-500">i=0</span><span class="text-lg font-bold text-slate-300">10</span>
+                            <span class="text-[10px] text-slate-500">L₀</span><span class="text-lg font-bold text-slate-300">10</span>
                         </div>
                         <div class="sim-box w-14 h-16 bg-slate-950 border border-slate-800 rounded flex flex-col justify-between items-center p-1.5 font-mono" data-index="1">
-                            <span class="text-[10px] text-slate-500">i=1</span><span class="text-lg font-bold text-slate-300">82</span>
+                            <span class="text-[10px] text-slate-500">L₁</span><span class="text-lg font-bold text-slate-300">82</span>
                         </div>
                         <div class="sim-box w-14 h-16 bg-slate-950 border border-slate-800 rounded flex flex-col justify-between items-center p-1.5 font-mono" data-index="2">
-                            <span class="text-[10px] text-slate-500">i=2</span><span class="text-lg font-bold text-slate-300">5</span>
+                            <span class="text-[10px] text-slate-500">L₂</span><span class="text-lg font-bold text-slate-300">5</span>
                         </div>
                         <div class="sim-box w-14 h-16 bg-slate-950 border border-slate-800 rounded flex flex-col justify-between items-center p-1.5 font-mono" data-index="3">
-                            <span class="text-[10px] text-slate-500">i=3</span><span class="text-lg font-bold text-slate-100">18</span>
+                            <span class="text-[10px] text-slate-100">L₃</span><span class="text-lg font-bold text-slate-100">18</span>
                         </div>
                         <div class="sim-box w-14 h-16 bg-slate-950 border border-slate-800 rounded flex flex-col justify-between items-center p-1.5 font-mono" data-index="4">
-                            <span class="text-[10px] text-slate-500">i=4</span><span class="text-lg font-bold text-slate-400">27</span>
+                            <span class="text-[10px] text-slate-500">L₄</span><span class="text-lg font-bold text-slate-400">27</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center h-full">
-                    <p id="live-log" class="text-sm font-medium text-slate-300 leading-relaxed">
-                        Sila skrol ke bawah dengan cermat untuk menyaksikan penyelarasan logik komputer...
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center h-full min-h-[80px]">
+                    <p id="live-log" class="text-xs font-mono text-slate-300 leading-relaxed">
+                        Sedia. Skrol ke bawah perlahan-lahan untuk memulakan penjejakan algoritma...
                     </p>
                 </div>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6 items-start">
                 
-                <div class="bg-slate-900/40 p-5 rounded-xl border border-slate-800/80 space-y-3">
-                    <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 border-b border-slate-800 pb-2">Rajah 3.3: Pseudokod</h3>
-                    <div class="font-mono text-sm space-y-1 text-slate-400">
-                        <div class="code-line border-l-2 border-transparent pl-2 py-0.5" id="p-mula">1 Mula</div>
-                        <div class="code-line border-l-2 border-transparent pl-2 py-0.5" id="p-set">2 Setkan senarai L = [10, 82, 5, 18, 27]</div>
-                        <div class="code-line border-l-2 border-transparent pl-2 py-0.5" id="p-isytihar">3 Isytihar pemboleh ubah i, n, T</div>
-                        <div class="code-line border-l-2 border-transparent pl-2 py-0.5" id="p-loop">4 for i < n</div>
-                        <div class="code-line border-l-2 border-transparent pl-4 py-0.5" id="p-jika">4.1 Jika L<sub id="curr-i">i</sub> == T</div>
-                        <div class="code-line border-l-2 border-transparent pl-6 py-0.5 text-emerald-500 font-bold" id="p-papar-ya">4.1.1 Papar "Item ada dalam senarai"</div>
-                        <div class="code-line border-l-2 border-transparent pl-6 py-0.5" id="p-tamat-ya">4.1.2 Tamat carian</div>
-                        <div class="code-line border-l-2 border-transparent pl-4 py-0.5" id="p-tidak">4.2 Jika tidak</div>
-                        <div class="code-line border-l-2 border-transparent pl-6 py-0.5" id="p-kira">4.2.1 Kira i = i + 1</div>
-                        <div class="code-line border-l-2 border-transparent pl-2 py-0.5 text-red-400 font-bold" id="p-papar-tidak">5 Papar "Item tiada dalam senarai"</div>
-                        <div class="code-line border-l-2 border-transparent pl-2 py-0.5" id="p-tamat">6 Tamat</div>
+                <div class="bg-slate-900/30 p-5 rounded-xl border border-slate-800 space-y-3">
+                    <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-2">Rajah 3.3 Pseudokod bagi linear search</h3>
+                    <div class="font-mono text-xs md:text-sm space-y-1.5 text-slate-400">
+                        <div class="code-line pl-2" id="line-1"><strong>1</strong> Mula</div>
+                        <div class="code-line pl-2" id="line-2"><strong>2</strong> Setkan senarai L = [10, 82, 5, 18, 27]</div>
+                        <div class="code-line pl-2" id="line-3"><strong>3</strong> Isytihar pemboleh ubah i, n, T</div>
+                        <div class="code-line pl-2" id="line-4"><strong>4</strong> Setkan n = 5</div>
+                        <div class="code-line pl-2" id="line-5"><strong>5</strong> Setkan i = 0</div>
+                        <div class="code-line pl-2" id="line-6"><strong>6</strong> Masukkan nilai carian T</div>
+                        <div class="code-line pl-2" id="line-7"><strong>7</strong> for i &lt; n</div>
+                        <div class="code-line pl-6" id="line-711"><strong>7.1.1</strong> Papar "Item ada dalam senarai"</div>
+                        <div class="code-line pl-6" id="line-712"><strong>7.1.2</strong> Langkau ke Langkah 9</div>
+                        <div class="code-line pl-6" id="line-721"><strong>7.2.1</strong> Kira i = i + 1</div>
+                        <div class="code-line pl-2" id="line-81"><strong>8.1</strong> Papar "Item tiada dalam senarai"</div>
+                        <div class="code-line pl-2" id="line-82"><strong>8.2</strong> Tamat jika</div>
+                        <div class="code-line pl-2" id="line-9"><strong>9</strong> Tamat</div>
                     </div>
                 </div>
 
-                <div class="bg-slate-900/40 p-5 rounded-xl border border-slate-800/80 flex flex-col items-center">
-                    <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 border-b border-slate-800 pb-2 w-full mb-4">Rajah 3.4: Carta Alir Interaktif</h3>
+                <div class="bg-slate-900/30 p-5 rounded-xl border border-slate-800 flex flex-col items-center">
+                    <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-2 w-full mb-4 text-center">Rajah 3.4 Carta alir bagi linear search</h3>
                     
-                    <svg viewBox="0 0 240 340" class="w-full max-w-[280px] h-auto font-sans text-[9px] font-bold fill-slate-300">
-                        <g stroke="#334155" stroke-width="1.5" fill="none" id="arrows">
-                            <path d="M 120 25 L 120 45" />
-                            <path d="M 120 70 L 120 90" />
-                            <path d="M 120 120 L 120 140" />
-                            <path d="M 120 180 L 120 205" />
-                            <path d="M 160 160 L 195 160 L 195 105 L 155 105" id="flow-loop-back" />
-                            <path d="M 120 235 L 120 260" />
+                    <svg viewBox="0 0 240 380" class="w-full max-w-[290px] h-auto font-sans text-[8px] font-bold fill-slate-300">
+                        <g stroke="#334155" stroke-width="1.2" fill="none">
+                            <path d="M 120 22 L 120 38" /> <path d="M 120 58 L 120 72" /> <path d="M 120 92 L 120 108" /> <path d="M 120 128 L 120 145" /> <path d="M 120 165 L 120 180" /> <path d="M 120 210 L 120 225" /> 
+                            <path d="M 145 240 L 185 240 L 185 255" />
+                            <path d="M 185 275 L 185 295 L 215 295 L 215 172 L 120 172" />
+
+                            <path d="M 120 255 L 120 270" />
+                            <path d="M 120 295 L 120 350" />
+
+                            <path d="M 85 195 L 55 195 L 55 300 L 95 300" />
+                            <path d="M 120 315 L 120 325" />
+                            <path d="M 120 345 L 120 350" />
                         </g>
 
-                        <path d="" stroke="#f59e0b" stroke-width="2" fill="none" class="flow-line hidden" id="dynamic-flow" />
+                        <path d="" stroke="#eab308" stroke-width="1.8" fill="none" class="flow-line hidden" id="dynamic-flow" />
 
-                        <rect x="90" y="5" width="60" height="20" rx="10" fill="#1e293b" stroke="#475569" id="flow-mula" class="transition-all" />
-                        <text x="120" y="17" text-anchor="middle" class="fill-slate-200">MULA</text>
+                        <rect x="95" y="5" width="50" height="17" rx="8.5" fill="#1e293b" stroke="#475569" id="f-mula" />
+                        <text x="120" y="16" text-anchor="middle" class="fill-slate-200">MULA</text>
 
-                        <rect x="75" y="45" width="90" height="25" fill="#1e293b" stroke="#475569" id="flow-init" class="transition-all" />
-                        <text x="120" y="57" text-anchor="middle">Setkan L, T, n</text>
-                        <text x="120" y="66" text-anchor="middle" class="fill-slate-400 font-mono">i = 0</text>
+                        <rect x="65" y="38" width="110" height="20" fill="#1e293b" stroke="#475569" id="f-setl" />
+                        <text x="120" y="50" text-anchor="middle" class="text-[7px]">Setkan senarai L = [...]</text>
 
-                        <polygon points="120,90 155,105 120,120 85,105" fill="#1e293b" stroke="#475569" id="flow-check-loop" class="transition-all" />
-                        <text x="120" y="108" text-anchor="middle" class="font-mono text-[8px]">i &lt; n?</text>
-                        <text x="125" y="130" class="fill-emerald-400 text-[8px]">Ya</text>
-                        <text x="165" y="100" class="fill-red-400 text-[8px]">Tidak</text>
+                        <rect x="60" y="72" width="120" height="20" fill="#1e293b" stroke="#475569" id="f-isytihar" />
+                        <text x="120" y="84" text-anchor="middle" class="text-[7px]">Isytihar pemboleh ubah i, n, T</text>
 
-                        <polygon points="120,140 160,160 120,180 80,160" fill="#1e293b" stroke="#475569" id="flow-check-match" class="transition-all" />
-                        <text x="120" y="163" text-anchor="middle" class="font-mono text-[8px]">L[i] == T?</text>
-                        <text x="125" y="192" class="fill-emerald-400 text-[8px]">Ya</text>
-                        <text x="165" y="155" class="fill-red-400 text-[8px]">Tidak</text>
+                        <rect x="85" y="108" width="70" height="20" fill="#1e293b" stroke="#475569" id="f-setni" />
+                        <text x="120" y="117" text-anchor="middle" class="font-mono text-[7px]">Setkan n = 5</text>
+                        <text x="120" y="125" text-anchor="middle" class="font-mono text-[7px]">Setkan i = 0</text>
 
-                        <rect x="160" y="205" width="70" height="20" fill="#1e293b" stroke="#475569" id="flow-inc" class="transition-all" />
-                        <text x="195" y="217" text-anchor="middle" class="font-mono">i = i + 1</text>
+                        <polygon points="85,145 165,145 155,165 75,165" fill="#1e293b" stroke="#475569" id="f-input" />
+                        <text x="120" y="157" text-anchor="middle" class="text-[7px]">Masukkan nilai carian T</text>
 
-                        <polygon points="85,205 155,205 145,235 75,235" fill="#1e293b" stroke="#475569" id="flow-papar" class="transition-all" />
-                        <text x="115" y="224" text-anchor="middle" class="fill-emerald-300">Papar "Item</text>
-                        <text x="110" y="232" text-anchor="middle" class="fill-emerald-300">ada"</text>
+                        <polygon points="120,180 155,195 120,210 85,195" fill="#1e293b" stroke="#475569" id="f-test-loop" />
+                        <text x="120" y="198" text-anchor="middle" class="font-mono text-[7px]">i &lt; n?</text>
+                        <text x="125" y="218" class="fill-emerald-400 text-[7px]">Ya</text>
+                        <text x="75" y="191" class="fill-red-400 text-[7px]">Tidak</text>
 
-                        <rect x="90" y="260" width="60" height="20" rx="10" fill="#1e293b" stroke="#475569" id="flow-tamat" class="transition-all" />
-                        <text x="120" y="272" text-anchor="middle" class="fill-slate-200">TAMAT</text>
+                        <polygon points="120,225 155,240 120,255 85,240" fill="#1e293b" stroke="#475569" id="f-test-match" />
+                        <text x="120" y="243" text-anchor="middle" class="font-mono text-[7px]">L<sub>i</sub> == T?</text>
+                        <text x="125" y="264" class="fill-emerald-400 text-[7px]">Ya</text>
+                        <text x="155" y="236" class="fill-red-400 text-[7px]">Tidak</text>
+
+                        <rect x="155" y="255" width="60" height="20" fill="#1e293b" stroke="#475569" id="f-inc" />
+                        <text x="185" y="267" text-anchor="middle" class="font-mono text-[7px]">i = i + 1</text>
+
+                        <polygon points="85,270 160,270 150,290 75,290" fill="#1e293b" stroke="#475569" id="f-papar-ya" />
+                        <text x="115" y="282" text-anchor="middle" class="fill-emerald-400 text-[7px]">Papar "Item ada..."</text>
+
+                        <polygon points="120,285 150,300 120,315 90,300" fill="#1e293b" stroke="#475569" id="f-test-end" />
+                        <text x="120" y="303" text-anchor="middle" class="font-mono text-[6.5px]">i &gt;= n?</text>
+                        <text x="125" y="322" class="fill-emerald-400 text-[7px]">Ya</text>
+
+                        <polygon points="85,325 160,325 150,345 75,345" fill="#1e293b" stroke="#475569" id="f-papar-tidak" />
+                        <text x="115" y="337" text-anchor="middle" class="fill-red-400 text-[7px]">Papar "Item tiada..."</text>
+
+                        <rect x="95" y="350" width="50" height="17" rx="8.5" fill="#1e293b" stroke="#475569" id="f-tamat" />
+                        <text x="120" y="361" text-anchor="middle" class="fill-slate-200">TAMAT</text>
                     </svg>
-
                 </div>
             </div>
         </div>
     </section>
-
-    <footer class="p-8 text-center text-xs text-slate-600 bg-slate-950 border-t border-slate-900">
-        <p>Dicipta untuk Kelas Sains Komputer Tingkatan 3 © 2026</p>
-    </footer>
 
     <script src="js/main.js"></script>
 </body>
