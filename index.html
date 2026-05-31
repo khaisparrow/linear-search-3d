@@ -9,75 +9,124 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
-        body { background-color: #0f172a; color: #f8fafc; overflow-x: hidden; }
-        #canvas-3d { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        /* Menggelapkan lagi background asas untuk kontras 100% */
+        body { background-color: #050b14; color: #f8fafc; overflow-x: hidden; font-family: system-ui, sans-serif; }
+        #canvas-3d { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; opacity: 0.6; }
+        /* Lapisan penggelap latar belakang (Overlay) */
+        .bg-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at center, transparent 20%, #050b14 80%); pointer-events: none; }
     </style>
 </head>
 <body>
 
     <canvas id="canvas-3d"></canvas>
+    <div class="bg-overlay"></div>
 
     <section class="min-h-screen flex flex-col justify-center items-center text-center p-6 relative">
-        <div class="hero-text max-w-3xl space-y-4">
-            <span class="text-blue-400 font-mono tracking-widest text-sm uppercase">Bab 3: Pembangunan Algoritma</span>
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-500 bg-clip-text text-transparent">
+        <div class="hero-text max-w-3xl space-y-4 bg-slate-950/80 p-8 rounded-2xl border border-slate-800/50 backdrop-blur-md shadow-2xl">
+            <span class="text-cyan-400 font-mono tracking-widest text-sm uppercase font-bold">Bab 3: Pembangunan Algoritma</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent">
                 Linear Search 3D
             </h1>
-            <p class="text-gray-400 text-lg md:text-xl">
-                Terokai cara komputer mencari data satu per satu secara visual dan interaktif. Skrol ke bawah untuk bermula.
+            <p class="text-slate-200 text-lg md:text-xl font-medium">
+                Terokai cara komputer mencari data satu per satu secara visual dan interaktif. Skrol ke bawah untuk melihat simulasi.
             </p>
             <div class="pt-6 animate-bounce">
-                <span class="text-sm text-gray-500 font-mono">↓ SKROL BAWAH</span>
+                <span class="text-xs text-cyan-400 font-mono bg-cyan-950/50 px-3 py-1.5 rounded-full border border-cyan-800/40">↓ SKROL UNTUK SIMULASI</span>
             </div>
         </div>
     </section>
 
-    <section class="min-h-screen flex items-center justify-center p-6 bg-slate-900/50 backdrop-blur-md panel">
-        <div class="max-w-4xl grid md:grid-cols-2 gap-8 items-center">
-            <div class="space-y-4 visual-trigger">
-                <h2 class="text-3xl font-bold text-indigo-400">Apakah Linear Search?</h2>
-                <p class="text-gray-300 leading-relaxed">
-                    Siri gelung (loop) yang memeriksa setiap item dalam senarai **satu per satu** bermula dari indeks `0` sehinggalah item yang dicari ditemui atau senarai tamat.
+    <section class="min-h-screen flex items-center justify-center p-6 relative">
+        <div class="max-w-4xl grid md:grid-cols-2 gap-8 items-center bg-slate-950/85 p-8 md:p-12 rounded-2xl border border-slate-800/60 backdrop-blur-md shadow-2xl">
+            <div class="space-y-4">
+                <h2 class="text-3xl font-bold text-cyan-400">Apakah Linear Search?</h2>
+                <p class="text-slate-200 leading-relaxed text-base font-medium">
+                    Siri gelung (loop) yang memeriksa setiap item dalam senarai **satu per satu** bermula dari indeks <code class="bg-slate-800 px-1.5 py-0.5 rounded text-cyan-300 font-mono">0</code> sehinggalah item yang dicari ditemui atau senarai tamat.
                 </p>
-                <blockquote class="border-l-4 border-purple-500 pl-4 italic text-sm text-gray-400">
-                    Sesuai untuk senarai yang kecil dan tidak tersusun!
+                <blockquote class="border-l-4 border-cyan-500 pl-4 italic text-sm text-slate-400 bg-slate-900/50 py-2 pr-2 rounded-r">
+                    Sesuai untuk bilangan elemen yang sedikit dan tidak tersusun!
                 </blockquote>
             </div>
-            <div class="flex flex-wrap gap-3 justify-center array-container">
-                <div class="box-item w-16 h-16 bg-slate-800 border-2 border-slate-700 flex items-center justify-center font-mono font-bold rounded-lg text-xl text-blue-400">10</div>
-                <div class="box-item w-16 h-16 bg-slate-800 border-2 border-slate-700 flex items-center justify-center font-mono font-bold rounded-lg text-xl text-blue-400">82</div>
-                <div class="box-item w-16 h-16 bg-slate-800 border-2 border-slate-700 flex items-center justify-center font-mono font-bold rounded-lg text-xl text-blue-400">5</div>
-                <div class="box-item w-16 h-16 bg-slate-800 border-2 border-slate-700 flex items-center justify-center font-mono font-bold rounded-lg text-xl text-blue-400">18</div>
-                <div class="box-item w-16 h-16 bg-slate-800 border-2 border-slate-700 flex items-center justify-center font-mono font-bold rounded-lg text-xl text-purple-400">27</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="min-h-screen flex flex-col justify-center items-center p-6 panel relative">
-        <h2 class="text-3xl font-bold text-purple-400 mb-8 text-center">Bagaimana Ia Berfungsi? (Carian: T = 27)</h2>
-        <div class="space-y-12 max-w-2xl w-full relative border-l-2 border-slate-700 pl-6 ml-4">
             
-            <div class="step-card relative space-y-2">
-                <div class="absolute -left-[35px] top-0 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-slate-900"></div>
-                <h3 class="font-bold text-lg text-blue-400">Langkah 1: Semak Indeks 0 (Nilai: 10)</h3>
-                <p class="text-sm text-gray-400">Adakah 10 == 27? **Tidak**. Bergerak ke indeks seterusnya (`i = i + 1`).</p>
-            </div>
-
-            <div class="step-card relative space-y-2">
-                <div class="absolute -left-[35px] top-0 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-slate-900"></div>
-                <h3 class="font-bold text-lg text-blue-400">Langkah 2: Semak Indeks 1 (Nilai: 82)</h3>
-                <p class="text-sm text-gray-400">Adakah 82 == 27? **Tidak**. Tambah indeks.</p>
-            </div>
-
-            <div class="step-card relative space-y-2">
-                <div class="absolute -left-[35px] top-0 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-slate-900"></div>
-                <h3 class="font-bold text-lg text-emerald-400">Langkah Tamat: Jumpa!</h3>
-                <p class="text-sm text-gray-400">Nilai ditemui pada indeks yang sepadan. Papar "Item ada dalam senarai".</p>
+            <div class="flex flex-wrap gap-3 justify-center array-container bg-slate-900/60 p-6 rounded-xl border border-slate-800">
+                <div class="box-item w-14 h-14 bg-slate-950 border-2 border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg shadow-md">
+                    <span class="text-xs text-slate-500">i=0</span>
+                    <span class="font-bold text-lg text-slate-200">10</span>
+                </div>
+                <div class="box-item w-14 h-14 bg-slate-950 border-2 border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg shadow-md">
+                    <span class="text-xs text-slate-500">i=1</span>
+                    <span class="font-bold text-lg text-slate-200">82</span>
+                </div>
+                <div class="box-item w-14 h-14 bg-slate-950 border-2 border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg shadow-md">
+                    <span class="text-xs text-slate-500">i=2</span>
+                    <span class="font-bold text-lg text-slate-200">5</span>
+                </div>
+                <div class="box-item w-14 h-14 bg-slate-950 border-2 border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg shadow-md">
+                    <span class="text-xs text-slate-500">i=3</span>
+                    <span class="font-bold text-lg text-slate-200">18</span>
+                </div>
+                <div class="box-item w-14 h-14 bg-slate-950 border-2 border-slate-700 flex flex-col items-center justify-center font-mono rounded-lg shadow-md">
+                    <span class="text-xs text-slate-500">i=4</span>
+                    <span class="font-bold text-lg text-slate-200">27</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <footer class="p-12 text-center text-sm text-gray-600 border-t border-slate-800">
+    <section id="simulation-section" class="min-h-screen flex flex-col justify-center items-center p-6 relative">
+        <div class="w-full max-w-4xl bg-slate-950/90 p-8 rounded-2xl border border-slate-800 backdrop-blur-md shadow-2xl space-y-12">
+            
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-bold text-amber-400">Simulasi Skrol Linear Search</h2>
+                <p class="text-slate-300">Sasaran Carian: <span class="bg-amber-500/20 text-amber-300 font-mono px-2 py-0.5 rounded font-bold border border-amber-500/30">T = 18</span></p>
+                <p class="text-xs text-slate-500 animate-pulse">Teruskan skrol perlahan-lahan ke bawah untuk mengawal proses carian...</p>
+            </div>
+
+            <div class="relative flex justify-center items-center gap-4 md:gap-6 py-12 bg-slate-900/40 rounded-xl border border-slate-800/80">
+                
+                <div id="search-pointer" class="absolute top-2 w-12 h-1 bg-amber-400 rounded shadow-[0_0_10px_#f59e0b] transition-all"></div>
+
+                <div class="sim-box w-16 h-20 bg-slate-950 border border-slate-700 rounded-lg flex flex-col justify-between items-center p-2 font-mono" data-index="0">
+                    <span class="text-xs text-slate-500">i=0</span>
+                    <span class="text-xl font-bold text-slate-300">10</span>
+                    <span class="status-text text-[10px] text-slate-600 font-sans font-bold">MULA</span>
+                </div>
+
+                <div class="sim-box w-16 h-20 bg-slate-950 border border-slate-700 rounded-lg flex flex-col justify-between items-center p-2 font-mono" data-index="1">
+                    <span class="text-xs text-slate-500">i=1</span>
+                    <span class="text-xl font-bold text-slate-300">82</span>
+                    <span class="status-text text-[10px] text-slate-600 font-sans font-bold">WAIT</span>
+                </div>
+
+                <div class="sim-box w-16 h-20 bg-slate-950 border border-slate-700 rounded-lg flex flex-col justify-between items-center p-2 font-mono" data-index="2">
+                    <span class="text-xs text-slate-500">i=2</span>
+                    <span class="text-xl font-bold text-slate-300">5</span>
+                    <span class="status-text text-[10px] text-slate-600 font-sans font-bold">WAIT</span>
+                </div>
+
+                <div class="sim-box w-16 h-20 bg-slate-950 border border-slate-700 rounded-lg flex flex-col justify-between items-center p-2 font-mono" data-index="3">
+                    <span class="text-xs text-slate-500">i=3</span>
+                    <span class="text-xl font-bold text-slate-100">18</span>
+                    <span class="status-text text-[10px] text-slate-600 font-sans font-bold">SASARAN</span>
+                </div>
+
+                <div class="sim-box w-16 h-20 bg-slate-950 border border-slate-700 rounded-lg flex flex-col justify-between items-center p-2 font-mono" data-index="4">
+                    <span class="text-xs text-slate-500">i=4</span>
+                    <span class="text-xl font-bold text-slate-400">27</span>
+                    <span class="status-text text-[10px] text-slate-600 font-sans font-bold">WAIT</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center min-h-[60px] flex items-center justify-center">
+                <p id="live-log" class="text-lg font-medium text-slate-300 tracking-wide">
+                    Skrol lagi untuk mulakan komputer membuat semakan...
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="p-12 text-center text-xs text-slate-600 border-t border-slate-900 bg-slate-950/60 backdrop-blur-sm">
         <p>Dicipta untuk ASK Tingkatan 3 © 2026</p>
     </footer>
 
