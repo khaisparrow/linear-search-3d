@@ -125,7 +125,7 @@
                 <div class="bg-slate-900/30 p-5 rounded-xl border border-slate-800 flex flex-col items-center">
                     <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-2 w-full mb-4 text-center">Rajah 3.4 Carta alir bagi linear search</h3>
                     
-                    <svg viewBox="0 0 240 480" class="w-full max-w-[290px] h-auto font-sans text-[8.5px] font-bold fill-slate-300">
+                    <svg viewBox="0 0 240 500" class="w-full max-w-[280px] h-auto font-sans text-[8px] font-bold fill-slate-300">
                         <g stroke="#334155" stroke-width="1.2" fill="none">
                             <path d="M 120 22 L 120 38" /> 
                             <path d="M 120 58 L 120 72" /> 
@@ -137,57 +137,81 @@
                             <path d="M 155 245 L 185 245 L 185 270" />
                             <path d="M 185 290 L 185 315 L 215 315 L 215 172 L 120 172" />
 
-                            <path d="M 120 260 L 120 280" />
-                            <path d="M 120 300 L 120 440" />
+                            <path d="M 120 260 L 120 335" />
+                            <path d="M 120 355 L 120 460" />
 
-                            <path d="M 85 195 L 50 195 L 50 330 L 90 330" />
-                            <path d="M 120 345 L 120 365" />
-                            <path d="M 120 385 L 120 440" />
+                            <path d="M 85 195 L 45 195 L 45 375 L 90 375" />
+                            <path d="M 120 390 L 120 405" />
+                            <path d="M 120 425 L 120 460" />
                         </g>
 
                         <path d="" stroke="#eab308" stroke-width="1.8" fill="none" class="flow-line hidden" id="dynamic-flow" />
 
-                        <rect x="95" y="5" width="50" height="17" rx="8.5" fill="#1e293b" stroke="#475569" id="f-mula" />
-                        <text x="120" y="16" text-anchor="middle" class="fill-slate-200">MULA</text>
+                        <g id="g-mula">
+                            <rect x="95" y="5" width="50" height="17" rx="8.5" fill="#1e293b" stroke="#475569" id="f-mula" />
+                            <text x="120" y="16" text-anchor="middle" class="fill-slate-200">MULA</text>
+                        </g>
 
-                        <rect x="65" y="38" width="110" height="20" fill="#1e293b" stroke="#475569" id="f-setl" />
-                        <text x="120" y="50" text-anchor="middle">Setkan senarai L = [...]</text>
+                        <g id="g-setl">
+                            <rect x="65" y="38" width="110" height="20" fill="#1e293b" stroke="#475569" id="f-setl" />
+                            <text x="120" y="50" text-anchor="middle">Setkan senarai L = [...]</text>
+                        </g>
 
-                        <rect x="60" y="72" width="120" height="20" fill="#1e293b" stroke="#475569" id="f-isytihar" />
-                        <text x="120" y="84" text-anchor="middle">Isytihar pemboleh ubah i, n, T</text>
+                        <g id="g-isytihar">
+                            <rect x="60" y="72" width="120" height="20" fill="#1e293b" stroke="#475569" id="f-isytihar" />
+                            <text x="120" y="84" text-anchor="middle">Isytihar pemboleh ubah i, n, T</text>
+                        </g>
 
-                        <rect x="85" y="108" width="70" height="20" fill="#1e293b" stroke="#475569" id="f-setni" />
-                        <text x="120" y="117" text-anchor="middle" class="font-mono text-[7.5px]">Setkan n = 5</text>
-                        <text x="120" y="126" text-anchor="middle" class="font-mono text-[7.5px]">Setkan i = 0</text>
+                        <g id="g-setni">
+                            <rect x="85" y="108" width="70" height="20" fill="#1e293b" stroke="#475569" id="f-setni" />
+                            <text x="120" y="117" text-anchor="middle" class="font-mono text-[7.5px]">Setkan n = 5</text>
+                            <text x="120" y="126" text-anchor="middle" class="font-mono text-[7.5px]">Setkan i = 0</text>
+                        </g>
 
-                        <polygon points="85,145 165,145 155,165 75,165" fill="#1e293b" stroke="#475569" id="f-input" />
-                        <text x="120" y="157" text-anchor="middle">Masukkan nilai carian T</text>
+                        <g id="g-input">
+                            <polygon points="85,145 165,145 155,165 75,165" fill="#1e293b" stroke="#475569" id="f-input" />
+                            <text x="120" y="157" text-anchor="middle">Masukkan nilai carian T</text>
+                        </g>
 
-                        <polygon points="120,180 155,195 120,210 85,195" fill="#1e293b" stroke="#475569" id="f-test-loop" />
-                        <text x="120" y="198" text-anchor="middle" class="font-mono">i &lt; n?</text>
-                        <text x="125" y="218" class="fill-emerald-400 text-[7px]">Ya</text>
-                        <text x="70" y="191" class="fill-red-400 text-[7px]">Tidak</text>
+                        <g id="g-test-loop">
+                            <polygon points="120,180 155,195 120,210 85,195" fill="#1e293b" stroke="#475569" id="f-test-loop" />
+                            <text x="120" y="198" text-anchor="middle" class="font-mono">i &lt; n?</text>
+                            <text x="125" y="218" class="fill-emerald-400 text-[7px]">Ya</text>
+                            <text x="70" y="191" class="fill-red-400 text-[7px]">Tidak</text>
+                        </g>
 
-                        <polygon points="120,230 155,245 120,260 85,245" fill="#1e293b" stroke="#475569" id="f-test-match" />
-                        <text x="120" y="248" text-anchor="middle" class="font-mono">L<sub>i</sub> == T?</text>
-                        <text x="125" y="269" class="fill-emerald-400 text-[7px]">Ya</text>
-                        <text x="160" y="240" class="fill-red-400 text-[7px]">Tidak</text>
+                        <g id="g-test-match">
+                            <polygon points="120,230 155,245 120,260 85,245" fill="#1e293b" stroke="#475569" id="f-test-match" />
+                            <text x="120" y="248" text-anchor="middle" class="font-mono">L<sub>i</sub> == T?</text>
+                            <text x="125" y="269" class="fill-emerald-400 text-[7px]">Ya</text>
+                            <text x="160" y="240" class="fill-red-400 text-[7px]">Tidak</text>
+                        </g>
 
-                        <rect x="155" y="270" width="60" height="20" fill="#1e293b" stroke="#475569" id="f-inc" />
-                        <text x="185" y="282" text-anchor="middle" class="font-mono">i = i + 1</text>
+                        <g id="g-inc">
+                            <rect x="155" y="270" width="60" height="20" fill="#1e293b" stroke="#475569" id="f-inc" />
+                            <text x="185" y="282" text-anchor="middle" class="font-mono">i = i + 1</text>
+                        </g>
 
-                        <polygon points="85,280 160,280 150,300 75,300" fill="#1e293b" stroke="#475569" id="f-papar-ya" />
-                        <text x="115" y="293" text-anchor="middle" class="fill-emerald-400">Papar "Item ada..."</text>
+                        <g id="g-papar-ya">
+                            <polygon points="85,335 160,335 150,355 75,355" fill="#1e293b" stroke="#475569" id="f-papar-ya" />
+                            <text x="115" y="348" text-anchor="middle" class="fill-emerald-400">Papar "Item ada..."</text>
+                        </g>
 
-                        <polygon points="120,315 150,330 120,345 90,330" fill="#1e293b" stroke="#475569" id="f-test-end" />
-                        <text x="120" y="333" text-anchor="middle" class="font-mono text-[7.5px]">i &gt;= n?</text>
-                        <text x="125" y="354" class="fill-emerald-400 text-[7px]">Ya</text>
+                        <g id="g-test-end">
+                            <polygon points="120,360 150,375 120,390 90,375" fill="#1e293b" stroke="#475569" id="f-test-end" />
+                            <text x="120" y="378" text-anchor="middle" class="font-mono text-[7.5px]">i &gt;= n?</text>
+                            <text x="125" y="399" class="fill-emerald-400 text-[7px]">Ya</text>
+                        </g>
 
-                        <polygon points="85,365 160,365 150,385 75,385" fill="#1e293b" stroke="#475569" id="f-papar-tidak" />
-                        <text x="115" y="378" text-anchor="middle" class="fill-red-400">Papar "Item tiada..."</text>
+                        <g id="g-papar-tidak">
+                            <polygon points="85,405 160,405 150,425 75,425" fill="#1e293b" stroke="#475569" id="f-papar-tidak" />
+                            <text x="115" y="418" text-anchor="middle" class="fill-red-400">Papar "Item tiada..."</text>
+                        </g>
 
-                        <rect x="95" y="440" width="50" height="17" rx="8.5" fill="#1e293b" stroke="#475569" id="f-tamat" />
-                        <text x="120" y="451" text-anchor="middle" class="fill-slate-200">TAMAT</text>
+                        <g id="g-tamat">
+                            <rect x="95" y="460" width="50" height="17" rx="8.5" fill="#1e293b" stroke="#475569" id="f-tamat" />
+                            <text x="120" y="471" text-anchor="middle" class="fill-slate-200">TAMAT</text>
+                        </g>
                     </svg>
                 </div>
             </div>

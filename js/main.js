@@ -111,10 +111,10 @@ langkahCarian.forEach((step) => {
             dynamicFlow.setAttribute('d', 'M 155 245 L 185 245 L 185 270 M 185 290 L 185 315 L 215 315 L 215 172 L 120 172');
             dynamicFlow.classList.remove('hidden');
         } else {
-            // Laluan Betul (Jumpa)
+            // Laluan Betul (Jumpa) - Mengikut Ketinggian SVG Baru (335 paksi-Y)
             activateStep('line-711', 'f-test-match', '#10b981');
             activateStep('line-712', 'f-papar-ya', '#10b981');
-            dynamicFlow.setAttribute('d', 'M 120 210 L 120 230 M 120 260 L 120 280 M 120 300 L 120 440');
+            dynamicFlow.setAttribute('d', 'M 120 210 L 120 230 M 120 260 L 120 335 M 120 355 L 120 460');
             dynamicFlow.classList.remove('hidden');
         }
     })
