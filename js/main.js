@@ -1,7 +1,7 @@
 gsap.registerPlugin(ScrollTrigger);
 
 // ==========================================
-// THREE.JS CONTEXT BACKGROUND
+// 1. THREE.JS CONTEXT BACKGROUND
 // ==========================================
 const canvas = document.querySelector('#canvas-3d');
 const scene = new THREE.Scene();
@@ -23,7 +23,7 @@ function anim(){ cubes.rotation.y+=0.003; renderer.render(scene, camera); reques
 anim();
 
 // ==========================================
-// GSAP INTERACTIVE DISPATCHER
+// 2. GSAP INTERACTIVE DISPATCHER
 // ==========================================
 const boxes = document.querySelectorAll('.sim-box');
 const logText = document.querySelector('#live-log');
@@ -108,13 +108,13 @@ langkahCarian.forEach((step) => {
             // Laluan Salah (i = i + 1)
             activateStep('line-721', 'f-test-match');
             activateStep('line-721', 'f-inc');
-            dynamicFlow.setAttribute('d', 'M 145 240 L 185 240 L 185 255 M 185 275 L 185 295 L 215 295 L 215 172 L 120 172');
+            dynamicFlow.setAttribute('d', 'M 155 245 L 185 245 L 185 270 M 185 290 L 185 315 L 215 315 L 215 172 L 120 172');
             dynamicFlow.classList.remove('hidden');
         } else {
             // Laluan Betul (Jumpa)
             activateStep('line-711', 'f-test-match', '#10b981');
             activateStep('line-712', 'f-papar-ya', '#10b981');
-            dynamicFlow.setAttribute('d', 'M 120 210 L 120 225 M 120 255 L 120 270 M 120 295 L 120 350');
+            dynamicFlow.setAttribute('d', 'M 120 210 L 120 230 M 120 260 L 120 280 M 120 300 L 120 440');
             dynamicFlow.classList.remove('hidden');
         }
     })
