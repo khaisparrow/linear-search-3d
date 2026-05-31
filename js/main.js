@@ -1,128 +1,154 @@
-// Mendaftarkan plugin GSAP ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
 // ==========================================
-// 1. THREE.JS: SETUP BACKGROUND 3D (Lebih Malap & Cool)
+// 1. THREE.JS BACKGROUND
 // ==========================================
 const canvas = document.querySelector('#canvas-3d');
 const scene = new THREE.Scene();
-
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 camera.position.z = 5;
 
 const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-// Menggunakan kod warna cyan/indigo lembut untuk wireframe 3D
-const geometry = new THREE.BoxGeometry(0.6, 0.6, 0.6);
-const material = new THREE.MeshBasicMaterial({ color: 0x06b6d4, wireframe: true });
-
-const cubesCount = 25;
+const geometry = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+const material = new THREE.MeshBasicMaterial({ color: 0x4f46e5, wireframe: true });
 const cubesGroup = new THREE.Group();
 
-for (let i = 0; i < cubesCount; i++) {
+for (let i = 0; i < 20; i++) {
     const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.x = (Math.random() - 0.5) * 12;
-    mesh.position.y = (Math.random() - 0.5) * 12;
-    mesh.position.z = (Math.random() - 0.5) * 10;
-    mesh.rotation.x = Math.random() * Math.PI;
-    mesh.rotation.y = Math.random() * Math.PI;
+    mesh.position.set((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
     cubesGroup.add(mesh);
 }
 scene.add(cubesGroup);
 
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-const clock = new THREE.Clock();
-function animate3D() {
-    const elapsedTime = clock.getElapsedTime();
-    cubesGroup.rotation.y = elapsedTime * 0.03; // Lebih perlahan supaya tidak mengganggu bacaan
-    cubesGroup.rotation.x = elapsedTime * 0.01;
+function animate() {
+    cubesGroup.rotation.y += 0.002;
     renderer.render(scene, camera);
-    requestAnimationFrame(animate3D);
+    requestAnimationFrame(animate);
 }
-animate3D();
-
-
-// ==========================================
-// 2. GSAP: ANIMASI ASAS PAGE
-// ==========================================
-gsap.from('.hero-text', { opacity: 0, y: 40, duration: 1.2, ease: 'power3.out' });
-
-gsap.from('.box-item', {
-    scrollTrigger: {
-        trigger: '.array-container',
-        start: 'top 85%',
-        toggleActions: 'play none none reverse'
-    },
-    opacity: 0, y: 20, scale: 0.8, duration: 0.5, stagger: 0.1, ease: 'back.out(1.5)'
-});
-
+animate();
 
 // ==========================================
-// 3. GSAP TIMELINE: SIMULASI SKROL LINEAR SEARCH
+// 2. LOGIK PENYELARASAN INTERAKTIF (GSAP TIMELINE)
 // ==========================================
 const boxes = document.querySelectorAll('.sim-box');
 const logText = document.querySelector('#live-log');
 const pointer = document.querySelector('#search-pointer');
+const dynamicFlow = document.querySelector('#dynamic-flow');
 
-// Set posisi asal pointer di atas kotak pertama semasa mula-mula load
-function susunPointerAsal() {
+function resetPointer() {
     if(boxes.length > 0) {
-        const firstBox = boxes[0];
-        pointer.style.width = `${firstBox.offsetWidth}px`;
-        pointer.style.left = `${firstBox.offsetLeft}px`;
+        pointer.style.width = `${boxes[0].offsetWidth}px`;
+        pointer.style.left = `${boxes[0].offsetLeft}px`;
     }
 }
-window.addEventListener('load', susunPointerAsal);
-window.addEventListener('resize', susunPointerAsal);
+window.addEventListener('load', resetPointer);
+window.addEventListener('resize', resetPointer);
 
-// Rantai Animasi Skrol Utama (Timeline)
-const searchTL = gsap.timeline({
+// Fungsi utiliti untuk reset gayaan elemen dalam sistem kembara
+function clearHighlights() {
+    document.querySelectorAll('.code-line').forEach(el => el.classList.remove('code-active'));
+    document.querySelectorAll('rect, polygon').forEach(el => {
+        el.setAttribute('fill', '#1e293b');
+        el.setAttribute('stroke', '#475569');
+    });
+    dynamicFlow.classList.add('hidden');
+}
+
+function highlightCode(id) {
+    const el = document.getElementById(id);
+    if(el) el.classList.add('code-active');
+}
+
+function highlightFlow(id, strokeColor = '#f59e0b', fillColor = '#334155') {
+    const el = document.getElementById(id);
+    if(el) {
+        el.setAttribute('stroke', strokeColor);
+        el.setAttribute('fill', fillColor);
+    }
+}
+
+// TIMELINE UTAMA YANG DIPIN PADA SKROL
+const masterTL = gsap.timeline({
     scrollTrigger: {
         trigger: '#simulation-section',
-        start: 'top 30%',       // Mula animasi apabila seksyen berada di bahagian atas skrin
-        end: 'bottom 20%',       // Tamat bila hampir ke penghujung seksyen
-        scrub: 0.5,             // Mengikat pergerakan pointer terus dengan roda skrol (smooth scrub)
-        pin: true,              // 'Pin' atau kunci skrin di sini sehinggalah animasi carian selesai!
+        start: 'top top',
+        end: '+=2500', // Memberi ruang skrol yang mencukupi untuk simulasi langkah demi langkah
+        scrub: 0.5,
+        pin: true,
+        invalidateOnRefresh: true
     }
 });
 
-// Fungsi pembantu untuk mengemas kini teks log secara dinamik semasa skrol
-function updateLog(mesej, warnaClass) {
-    logText.innerHTML = mesej;
-    logText.className = `text-lg font-bold tracking-wide transition-colors duration-300 ${warnaClass}`;
-}
+// LANGKAH AWALAN: MULA & INIT
+masterTL.call(() => {
+    clearHighlights();
+    highlightCode('p-mula');
+    highlightCode('p-set');
+    highlightCode('p-isytihar');
+    highlightFlow('flow-mula', '#06b6d4', '#0f172a');
+    highlightFlow('flow-init', '#06b6d4', '#0f172a');
+    logText.innerHTML = "Sistem diaktifkan. Memori senarai <span class='text-cyan-400'>L</span> disediakan dan indeks diset kepada <span class='text-amber-400'>i = 0</span>.";
+})
+.to({}, { duration: 1 });
 
-// LANGKAH SEMAK INDEKS 0 (Nilai: 10)
-searchTL.to(pointer, { left: () => boxes[0].offsetLeft, width: () => boxes[0].offsetWidth })
-        .to(boxes[0], { borderColor: '#ef4444', backgroundColor: '#7f1d1d/40', duration: 0.5 }, "<")
-        .to(boxes[0].querySelector('.status-text'), { textContent: "SALAH (10!=18)", color: "#ef4444" }, "<")
-        .call(() => updateLog("Semak Indeks 0: Adakah nilai 10 bersamaan dengan sasaran 18? <span class='text-red-400'>Bukan!</span>", "text-red-400"))
-        .to({}, { duration: 1 }); // Beri sedikit 'ruang' skrol sebelum ke kotak seterusnya
+// ITERASI PEMERIKSAAN KOTAK DEMI KOTAK (LOOP)
+const dataSemakan = [
+    { idx: 0, val: 10, msg: "Memeriksa Indeks 0. Adakah 10 == 18? <span class='text-red-400'>Salah!</span> Komputer akan menambah nilai indeks.", found: false },
+    { idx: 1, val: 82, msg: "Beralih ke Indeks 1. Adakah 82 == 18? <span class='text-red-400'>Bukan!</span> Syarat tidak dipenuhi.", found: false },
+    { idx: 2, val: 5,  msg: "Memeriksa Indeks 2. Adakah 5 == 18? <span class='text-red-400'>Bukan!</span> Teruskan gelung carian.", found: false },
+    { idx: 3, val: 18, msg: "🎉 <span class='text-emerald-400'>JUMPA!</span> Pada Indeks 3, nilai 18 padan tepat dengan kunci sasaran T!", found: true }
+];
 
-// LANGKAH SEMAK INDEKS 1 (Nilai: 82)
-searchTL.to(pointer, { left: () => boxes[1].offsetLeft, width: () => boxes[1].offsetWidth })
-        .to(boxes[1], { borderColor: '#ef4444', backgroundColor: '#7f1d1d/40', duration: 0.5 }, "<")
-        .to(boxes[1].querySelector('.status-text'), { textContent: "SALAH (82!=18)", color: "#ef4444" }, "<")
-        .call(() => updateLog("Semak Indeks 1: Adakah 82 == 18? <span class='text-red-400'>Bukan!</span> Komputer beralih ke elemen seterusnya.", "text-red-400"))
-        .to({}, { duration: 1 });
+dataSemakan.forEach((item) => {
+    masterTL.to(pointer, { 
+        left: () => boxes[item.idx].offsetLeft, 
+        width: () => boxes[item.idx].offsetWidth,
+        duration: 1
+    })
+    .call(() => {
+        clearHighlights();
+        document.getElementById('curr-i').textContent = item.idx;
+        
+        // Kotak memori diaktifkan
+        boxes[item.idx].style.borderColor = item.found ? '#10b981' : '#ef4444';
+        boxes[item.idx].style.backgroundColor = item.found ? 'rgba(6,78,59,0.5)' : 'rgba(127,29,29,0.4)';
+        
+        // Kemas kini komponen teks log
+        logText.innerHTML = item.msg;
 
-// LANGKAH SEMAK INDEKS 2 (Nilai: 5)
-searchTL.to(pointer, { left: () => boxes[2].offsetLeft, width: () => boxes[2].offsetWidth })
-        .to(boxes[2], { borderColor: '#ef4444', backgroundColor: '#7f1d1d/40', duration: 0.5 }, "<")
-        .to(boxes[2].querySelector('.status-text'), { textContent: "SALAH (5!=18)", color: "#ef4444" }, "<")
-        .call(() => updateLog("Semak Indeks 2: Adakah 5 == 18? Masih <span class='text-red-400'>bukan</span>. Teruskan mencari...", "text-red-400"))
-        .to({}, { duration: 1 });
+        // Serentak aktifkan kod & carta alir mengikut keputusan carian
+        highlightCode('p-loop');
+        highlightCode('p-jika');
+        highlightFlow('flow-check-loop', '#3b82f6');
+        highlightFlow('flow-check-match', item.found ? '#10b981' : '#ef4444');
 
-// LANGKAH JUMPA INDEKS 3 (Nilai: 18) - BERJAYA!
-searchTL.to(pointer, { left: () => boxes[3].offsetLeft, width: () => boxes[3].offsetWidth, backgroundColor: '#10b981', shadowColor: '#10b981' })
-        .to(boxes[3], { borderColor: '#10b981', backgroundColor: '#064e3b/60', scale: 1.05, duration: 0.5 }, "<")
-        .to(boxes[3].querySelector('.status-text'), { textContent: "JUMPA! (18==18)", color: "#10b981" }, "<")
-        .call(() => updateLog("🎉 JUMPA! Indeks 3: Nilai 18 padat dengan sasaran! Gelung carian <span class='text-emerald-400'>DITAMATKAN</span>.", "text-emerald-400"))
-        .to({}, { duration: 1.5 });
+        if (item.found) {
+            highlightCode('p-papar-ya');
+            highlightCode('p-tamat-ya');
+            highlightFlow('flow-papar', '#10b981', 'rgba(6,78,59,0.3)');
+            
+            // Set laluan anak panah bercahaya ke arah penamat "YA"
+            dynamicFlow.setAttribute('d', 'M 120 180 L 120 205 M 120 235 L 120 260');
+            dynamicFlow.classList.remove('hidden');
+        } else {
+            highlightCode('p-tidak');
+            highlightCode('p-kira');
+            highlightFlow('flow-inc', '#f59e0b');
+            
+            // Set laluan maklum balas "TIDAK" (Loop Back)
+            dynamicFlow.setAttribute('d', 'M 160 160 L 195 160 L 195 205');
+            dynamicFlow.classList.remove('hidden');
+        }
+    })
+    .to({}, { duration: 1.5 }); // Jeda masa kekosongan roda skrol bagi setiap indeks
+});
+
+// LANGKAH AKHIR: TAMAT SYSTEM
+masterTL.call(() => {
+    clearHighlights();
+    highlightCode('p-tamat');
+    highlightFlow('flow-tamat', '#10b981', '#0f172a');
+    logText.innerHTML = "Program selesai dilaksanakan sepenuhnya.";
+});
