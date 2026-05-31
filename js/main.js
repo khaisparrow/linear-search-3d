@@ -22,42 +22,57 @@ scene.add(cubes);
 function anim(){ cubes.rotation.y+=0.003; renderer.render(scene, camera); requestAnimationFrame(anim); }
 anim();
 
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
 // ==========================================
-// 2. GSAP INTERACTIVE DISPATCHER
+// 2. GSAP SCROLL-DRIVEN SIMULATION
 // ==========================================
-const boxes = document.querySelectorAll('.sim-box');
+const boxes   = document.querySelectorAll('.sim-box');
 const logText = document.querySelector('#live-log');
 const pointer = document.querySelector('#search-pointer');
-const dynamicFlow = document.querySelector('#dynamic-flow');
 
 function syncPointer() {
-    if(boxes.length > 0) {
+    if (boxes.length > 0) {
         pointer.style.width = `${boxes[0].offsetWidth}px`;
-        pointer.style.left = `${boxes[0].offsetLeft}px`;
+        pointer.style.left  = `${boxes[0].offsetLeft}px`;
     }
 }
-window.addEventListener('load', syncPointer);
+window.addEventListener('load',   syncPointer);
 window.addEventListener('resize', syncPointer);
 
-function resetState() {
-    document.querySelectorAll('.code-line').forEach(el => el.className = 'code-line pl-2');
-    document.getElementById('line-711').className = 'code-line pl-6';
-    document.getElementById('line-712').className = 'code-line pl-6';
-    document.getElementById('line-721').className = 'code-line pl-6';
-    
-    document.querySelectorAll('rect, polygon').forEach(el => {
-        el.setAttribute('fill', '#1e293b'); el.setAttribute('stroke', '#475569');
+// ---- Highlight helpers ----
+function resetAll() {
+    document.querySelectorAll('.code-line').forEach(el => {
+        el.classList.remove('code-active');
     });
-    dynamicFlow.classList.add('hidden');
+    document.querySelectorAll('#flowchart-svg [data-fid]').forEach(el => {
+        el.setAttribute('stroke', '#475569');
+        if (el.tagName !== 'line' && el.tagName !== 'path' && el.tagName !== 'polyline') {
+            el.setAttribute('fill', '#1e293b');
+        }
+    });
 }
 
-function activateStep(codeId, flowId, strokeColor = '#eab308') {
-    const cEl = document.getElementById(codeId);
-    if(cEl) cEl.classList.add('code-active');
-    const fEl = document.getElementById(flowId);
-    if(fEl) { fEl.setAttribute('stroke', strokeColor); fEl.setAttribute('fill', '#1e293b'); }
+function hi(codeId, flowId, color) {
+    color = color || '#eab308';
+    const c = document.getElementById(codeId);
+    if (c) c.classList.add('code-active');
+    const f = document.getElementById(flowId);
+    if (f) {
+        f.setAttribute('stroke', color);
+        if (f.tagName !== 'line' && f.tagName !== 'path' && f.tagName !== 'polyline') {
+            f.setAttribute('fill', color === '#10b981' ? 'rgba(16,185,129,0.15)' : 'rgba(234,179,8,0.15)');
+        }
+    }
 }
 
+// ==========================================
+// 3. MASTER TIMELINE
+// ==========================================
 const masterTL = gsap.timeline({
     scrollTrigger: {
         trigger: '#simulation-section',
@@ -69,61 +84,61 @@ const masterTL = gsap.timeline({
     }
 });
 
-// INITIAL SETUP (Langkah 1-6)
+// --- Step 0: Initialise ---
 masterTL.call(() => {
-    resetState();
-    activateStep('line-1', 'f-mula');
-    activateStep('line-2', 'f-setl');
-    activateStep('line-3', 'f-isytihar');
-    activateStep('line-4', 'f-setni');
-    activateStep('line-5', 'f-setni');
-    activateStep('line-6', 'f-input');
-    logText.innerHTML = "<strong>Sistem Bermula:</strong> Pemboleh ubah diisytiharkan. Senarai data disimpan dan pemutar indeks diset awal ke <span class='text-yellow-400 font-bold'>i = 0</span>.";
-}).to({}, {duration: 1});
+    resetAll();
+    hi('line-1',  'f-mula');
+    hi('line-2',  'f-setl');
+    hi('line-3',  'f-isytihar');
+    hi('line-4',  'f-setni');
+    hi('line-5',  'f-setni');
+    hi('line-6',  'f-input');
+    logText.innerHTML = "<strong>Sistem Bermula:</strong> Pemboleh ubah diisytiharkan. Senarai disimpan, <span class='text-yellow-400'>i = 0</span>, n = 5.";
+}).to({}, { duration: 1 });
 
-// PROSES PERULANGAN GELUNG (Langkah 7)
-const langkahCarian = [
-    { i: 0, val: 10, match: false, log: "<strong>Indeks i=0:</strong> Elemen L₀ = 10 diperiksa. Adakah 10 == 18? <strong>Tidak</strong>. Indeks ditambah (i = i + 1)." },
-    { i: 1, val: 82, match: false, log: "<strong>Indeks i=1:</strong> Elemen L₁ = 82 diperiksa. Adakah 82 == 18? <strong>Tidak</strong>. Indeks beralih." },
-    { i: 2, val: 5,  match: false, log: "<strong>Indeks i=2:</strong> Elemen L₂ = 5 diperiksa. Adakah 5 == 18? <strong>Bukan</strong>. Teruskan gelung." },
-    { i: 3, val: 18, match: true,  log: "🎉 <strong>Indeks i=3:</strong> Nilai L₃ = 18 ditemui tepat dengan nilai T! Syarat dipenuhi. Langkau ke tamat." }
+// --- Loop steps ---
+const steps = [
+    { i:0, val:10, match:false, log:"<strong>i=0:</strong> L₀=10, adakah 10==18? <strong class='text-red-400'>Tidak.</strong> i = i + 1 → i = 1" },
+    { i:1, val:82, match:false, log:"<strong>i=1:</strong> L₁=82, adakah 82==18? <strong class='text-red-400'>Tidak.</strong> i = i + 1 → i = 2" },
+    { i:2, val:5,  match:false, log:"<strong>i=2:</strong> L₂=5,  adakah 5==18?  <strong class='text-red-400'>Tidak.</strong> i = i + 1 → i = 3" },
+    { i:3, val:18, match:true,  log:"🎉 <strong>i=3:</strong> L₃=18, adakah 18==18? <strong class='text-emerald-400'>Ya!</strong> Item ditemui → Papar 'Item ada dalam senarai'" }
 ];
 
-langkahCarian.forEach((step) => {
-    masterTL.to(pointer, {
-        left: () => boxes[step.i].offsetLeft,
-        width: () => boxes[step.i].offsetWidth,
-        duration: 1
-    })
-    .call(() => {
-        resetState();
-        boxes.forEach((b, idx) => {
-            b.style.borderColor = (idx === step.i) ? (step.match ? '#10b981' : '#ef4444') : '#1e293b';
-        });
+steps.forEach(step => {
+    masterTL
+        .to(pointer, {
+            left:     () => boxes[step.i].offsetLeft,
+            width:    () => boxes[step.i].offsetWidth,
+            duration: 1
+        })
+        .call(() => {
+            resetAll();
+            boxes.forEach((b, idx) => {
+                b.style.borderColor = (idx === step.i)
+                    ? (step.match ? '#10b981' : '#ef4444')
+                    : '#334155';
+                b.style.background = (idx === step.i)
+                    ? (step.match ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.1)')
+                    : '';
+            });
+            logText.innerHTML = step.log;
 
-        logText.innerHTML = step.log;
-        activateStep('line-7', 'f-test-loop'); // i < n?
-        
-        if(!step.match) {
-            // Laluan Salah (i = i + 1)
-            activateStep('line-721', 'f-test-match');
-            activateStep('line-721', 'f-inc');
-            dynamicFlow.setAttribute('d', 'M 155 245 L 185 245 L 185 270 M 185 290 L 185 315 L 215 315 L 215 172 L 120 172');
-            dynamicFlow.classList.remove('hidden');
-        } else {
-            // Laluan Betul (Jumpa) - Mengikut Ketinggian Paksi-Y SVG Baru
-            activateStep('line-711', 'f-test-match', '#10b981');
-            activateStep('line-712', 'f-papar-ya', '#10b981');
-            dynamicFlow.setAttribute('d', 'M 120 210 L 120 230 M 120 260 L 120 335 M 120 355 L 120 480');
-            dynamicFlow.classList.remove('hidden');
-        }
-    })
-    .to({}, {duration: 1.5});
+            hi('line-7', 'f-loop-diamond'); // i < n?
+
+            if (!step.match) {
+                hi('line-721', 'f-match-diamond');
+                hi('line-721', 'f-inc');
+            } else {
+                hi('line-711', 'f-match-diamond', '#10b981');
+                hi('line-712', 'f-papar-ya',      '#10b981');
+            }
+        })
+        .to({}, { duration: 1.5 });
 });
 
-// LANGKAH PENGAKHIRAN (Langkah 9)
+// --- Final step ---
 masterTL.call(() => {
-    resetState();
-    activateStep('line-9', 'f-tamat', '#10b981');
-    logText.innerHTML = "<strong>Selesai:</strong> Algoritma berjaya ditamatkan (Langkah 9).";
-}).to({}, {duration: 0.5});
+    resetAll();
+    hi('line-9', 'f-tamat', '#10b981');
+    logText.innerHTML = "<strong class='text-emerald-400'>Selesai:</strong> Algoritma berjaya ditamatkan (Langkah 9 — Tamat).";
+}).to({}, { duration: 0.5 });
